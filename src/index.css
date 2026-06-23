@@ -1,0 +1,299 @@
+@import url('https://fonts.googleapis.com/css2?family=Audiowide&family=Orbitron:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+  --bg-dark: #020306;
+  --bg-card: transparent;
+  --bg-card-hover: rgba(255, 255, 255, 0.04);
+  --border-color: rgba(255, 255, 255, 0.15);
+  --border-glow: rgba(139, 92, 246, 0.22); /* Purple tint for dark mode */
+  
+  /* Cyberpunk Indicator Status Palette */
+  --neon-emerald: #10b981;
+  --neon-amber: #f59e0b;
+  --neon-crimson: #ef4444;
+  --neon-cyan: #06b6d4;
+  --neon-blue: #4f46e5; /* Deep Indigo */
+  --neon-purple: #d946ef; /* Bright Violet */
+
+  /* Font Families */
+  --font-display: 'Audiowide', sans-serif;
+  --font-sans: 'Orbitron', sans-serif;
+  --font-mono: 'Space Mono', source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--bg-dark);
+}
+
+body {
+  background-color: transparent;
+  color: #e2e8f0;
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.5;
+  position: relative;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+}
+
+/* Futuristic Logo style matching MBF Space */
+.hologram-logo {
+  font-family: var(--font-display);
+  color: #ffffff;
+  text-shadow: 
+    0 0 6px var(--neon-cyan),
+    0 0 15px rgba(6, 182, 212, 0.5),
+    0 0 30px rgba(6, 182, 212, 0.2);
+  letter-spacing: 0.15em;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-display);
+  font-weight: normal;
+  letter-spacing: 0.04em;
+}
+
+/* Drifting Starfield */
+.starfield {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  background-image: 
+    radial-gradient(1px 1px at 40px 60px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(1.5px 1.5px at 200px 100px, var(--neon-purple), rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 350px 400px, var(--neon-cyan), rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 500px 250px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 750px 180px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(1.5px 1.5px at 950px 550px, #818cf8, rgba(0,0,0,0)),
+    radial-gradient(1.5px 1.5px at 1250px 280px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 1400px 650px, var(--neon-purple), rgba(0,0,0,0));
+  background-size: 1500px 750px;
+  animation: drift var(--star-speed, 15s) linear infinite;
+  z-index: -1;
+  opacity: 0.65;
+}
+
+@keyframes drift {
+  from { background-position: 0 0; }
+  to { background-position: -1500px 0; }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Glassmorphism Cards */
+.glass-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.3);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4), 0 0 15px var(--border-glow);
+}
+
+/* Hologram Spaceship Floating Effect */
+.hologram-spaceship {
+  animation: float 8s ease-in-out infinite;
+  transform-origin: center;
+  transition: transform 0.5s ease;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(0.8deg); }
+}
+
+.thruster-flame {
+  animation: thruster-pulse 0.15s ease-in-out infinite alternate;
+  transform-origin: top center;
+}
+
+@keyframes thruster-pulse {
+  from { transform: scaleY(0.9) scaleX(0.95); opacity: 0.75; }
+  to { transform: scaleY(1.3) scaleX(1.05); opacity: 1; }
+}
+
+/* Turbine Animation Container */
+.turbine-stage {
+  perspective: 1000px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Turbine Blade Spin Animation */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.spinning-blades {
+  animation: spin var(--spin-speed, 3s) linear infinite;
+  transform-origin: center;
+}
+
+/* Vibration Shake Animation */
+@keyframes shake {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  20% { transform: translate(calc(-1px * var(--shake-intensity, 0)), calc(1px * var(--shake-intensity, 0))) rotate(calc(-0.1deg * var(--shake-intensity, 0))); }
+  40% { transform: translate(calc(-1.5px * var(--shake-intensity, 0)), calc(-0.5px * var(--shake-intensity, 0))) rotate(calc(0.05deg * var(--shake-intensity, 0))); }
+  60% { transform: translate(calc(1.5px * var(--shake-intensity, 0)), calc(0.5px * var(--shake-intensity, 0))) rotate(calc(-0.05deg * var(--shake-intensity, 0))); }
+  80% { transform: translate(calc(1px * var(--shake-intensity, 0)), calc(-1px * var(--shake-intensity, 0))) rotate(calc(0.1deg * var(--shake-intensity, 0))); }
+}
+
+.vibrating-body {
+  animation: shake 0.1s linear infinite;
+}
+
+/* Pulsing Status Glow */
+@keyframes pulse-emerald {
+  0%, 100% { box-shadow: 0 0 5px rgba(16, 185, 129, 0.2); }
+  50% { box-shadow: 0 0 20px rgba(16, 185, 129, 0.6); }
+}
+
+@keyframes pulse-amber {
+  0%, 100% { box-shadow: 0 0 5px rgba(245, 158, 11, 0.2); }
+  50% { box-shadow: 0 0 20px rgba(245, 158, 11, 0.6); }
+}
+
+@keyframes pulse-crimson {
+  0%, 100% { box-shadow: 0 0 5px rgba(239, 68, 68, 0.2); }
+  50% { box-shadow: 0 0 25px rgba(239, 68, 68, 0.8); }
+}
+
+.status-emerald {
+  border-color: var(--neon-emerald);
+  animation: pulse-emerald 2s infinite;
+}
+
+.status-amber {
+  border-color: var(--neon-amber);
+  animation: pulse-amber 1.5s infinite;
+}
+
+.status-crimson {
+  border-color: var(--neon-crimson);
+  animation: pulse-crimson 1s infinite;
+}
+
+/* Control buttons */
+.btn-control {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  color: #64748b;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-control:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.btn-control.active-mode {
+  background: rgba(139, 92, 246, 0.1);
+  color: #c084fc;
+  border-color: rgba(139, 92, 246, 0.4);
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.15);
+}
+
+.btn-control.active-fault {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--neon-crimson);
+  border-color: rgba(239, 68, 68, 0.3);
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.15);
+  animation: pulse-crimson 1.5s infinite;
+}
+
+/* Main Layout Grids */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 20px;
+  width: 100%;
+}
+
+@media (max-width: 1200px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-grid {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+/* Gauge styling */
+.gauge-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+}
+
+.gauge-value {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-top: -15px;
+}
+
+.gauge-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #475569;
+  margin-top: 4px;
+}
+
+.mono-text {
+  font-family: var(--font-mono);
+}
+
+.indicator-light {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 8px currentColor;
+}
