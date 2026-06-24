@@ -257,9 +257,16 @@ export default function App() {
     setRecentScores([]);
     setRulInfo({ status: 'STABLE', value: null });
     setShieldIntegrity(100);
+    setTelemetry({
+      rpm: mode === 'ECO' ? 1800 : mode === 'HIGH_LOAD' ? 3200 : 2500,
+      temp: mode === 'ECO' ? 65.0 : mode === 'HIGH_LOAD' ? 88.0 : 75.0,
+      pressure: mode === 'ECO' ? 125.0 : mode === 'HIGH_LOAD' ? 180.0 : 150.0,
+      vibration: mode === 'ECO' ? 1.4 : mode === 'HIGH_LOAD' ? 2.8 : 2.0,
+      isTrip: false
+    });
     addAlert('info', 'MΔster reset commΔnded. CΔsing temperΔtures re-stΔbilized. Emergency locks cleΔred.');
     playAlertSound(600, 0.15, 0.04);
-  }, [addAlert, playAlertSound]);
+  }, [mode, addAlert, playAlertSound]);
 
   // Fault Injection
   const handleFaultInjection = useCallback((fault) => {
